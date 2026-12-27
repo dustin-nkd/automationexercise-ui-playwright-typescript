@@ -1,6 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 import { Footer } from '../components/footer';
 import { Header } from '../components/header';
+import { Sidebar } from '../components/sidebar';
 import { HomePage } from '../pages/home-page';
 import { attachAdsBlocker } from '../utils/ads-blocker';
 import { LoginSignupPage } from '../pages/login-signup-page';
@@ -11,12 +12,15 @@ import { ContactUsPage } from '../pages/contact-us-page';
 import { TestCasesPage } from '../pages/test-cases-page';
 import { ProductDetailPage } from '../pages/product-detail-page';
 import { ProductsPage } from '../pages/products-page';
+import { CategoryProductsPage } from '../pages/category-products-page';
+import { BrandProductsPage } from '../pages/brand-products-page';
 import { CartModal } from '../components/cart-modal';
 import { CartPage } from '../pages/cart-page';
 
 type AppFixtures = {
     header: Header;
     footer: Footer;
+    sidebar: Sidebar;
     homePage: HomePage;
     loginSignupPage: LoginSignupPage;
     signupPage: SignupPage;
@@ -26,6 +30,8 @@ type AppFixtures = {
     testCasesPage: TestCasesPage;
     productDetailPage: ProductDetailPage;
     productsPage: ProductsPage;
+    categoryProductsPage: CategoryProductsPage;
+    brandProductsPage: BrandProductsPage;
     cartModal: CartModal;
     cartPage: CartPage;
 };
@@ -45,6 +51,10 @@ export const test = base.extend<AppFixtures>({
 
     footer: async ({ page }, use) => {
         await use(new Footer(page));
+    },
+
+    sidebar: async ({ page }, use) => {
+        await use(new Sidebar(page));
     },
 
     homePage: async ({ page }, use) => {
@@ -81,6 +91,14 @@ export const test = base.extend<AppFixtures>({
 
     productsPage: async ({ page }, use) => {
         await use(new ProductsPage(page));
+    },
+
+    categoryProductsPage: async ({ page }, use) => {
+        await use(new CategoryProductsPage(page));
+    },
+
+    brandProductsPage: async ({ page }, use) => {
+        await use(new BrandProductsPage(page));
     },
 
     cartModal: async ({ page }, use) => {
