@@ -5,8 +5,12 @@ export class CartModal {
     readonly viewCart: Locator;
 
     constructor(private readonly page: Page) {
-        this.continueShopping = page.getByRole('button', { name: 'Continue Shopping' });
-        this.viewCart = page.locator('#cartModal').getByRole('link', { name: 'View Cart' });
+        this.continueShopping = page.getByRole('button', {
+            name: 'Continue Shopping',
+        });
+        this.viewCart = page
+            .locator('#cartModal')
+            .getByRole('link', { name: 'View Cart' });
     }
 
     async expectVisible(): Promise<void> {

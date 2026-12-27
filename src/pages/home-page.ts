@@ -29,12 +29,16 @@ export class HomePage {
     }
 
     async expectRecommendedVisible(): Promise<void> {
-        await this.page.getByText('recommended items', { exact: false }).scrollIntoViewIfNeeded();
+        await this.page
+            .getByText('recommended items', { exact: false })
+            .scrollIntoViewIfNeeded();
         await expect(this.page.getByText(/recommended items/i)).toBeVisible();
     }
 
     async addFirstRecommended(): Promise<void> {
-        const item = this.page.locator('#recommended-item-carousel .product-image-wrapper').first();
+        const item = this.page
+            .locator('#recommended-item-carousel .product-image-wrapper')
+            .first();
         await item.hover();
         await item.locator('.add-to-cart').click();
     }
@@ -62,4 +66,4 @@ export class HomePage {
         );
         await expect(this.heroHeading).toBeInViewport();
     }
-}
+}

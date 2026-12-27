@@ -9,7 +9,9 @@ export class Sidebar {
     readonly brandsContainer: Locator;
 
     constructor(private readonly page: Page) {
-        this.categoriesHeading = page.getByRole('heading', { name: 'Category' });
+        this.categoriesHeading = page.getByRole('heading', {
+            name: 'Category',
+        });
         this.brandsHeading = page.getByRole('heading', { name: 'Brands' });
         this.accordion = page.locator('#accordian');
         this.brandsContainer = page.locator('.brands_products');
@@ -25,9 +27,15 @@ export class Sidebar {
         await expect(this.brandsContainer).toBeVisible();
     }
 
-    async selectCategory(parent: CategoryParent, subCategory: string): Promise<void> {
+    async selectCategory(
+        parent: CategoryParent,
+        subCategory: string,
+    ): Promise<void> {
         const group = this.page.locator(`#${parent}`);
-        const subLink = group.getByRole('link', { name: subCategory, exact: true });
+        const subLink = group.getByRole('link', {
+            name: subCategory,
+            exact: true,
+        });
 
         if (!(await subLink.isVisible())) {
             await this.accordion.locator(`a[href="#${parent}"]`).click();

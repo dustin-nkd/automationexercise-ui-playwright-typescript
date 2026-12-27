@@ -13,9 +13,15 @@ export class ProductsPage {
         this.searchInput = page.getByPlaceholder('Search Product');
         // Search control is an icon button without an accessible name.
         this.searchButton = page.locator('#submit_search');
-        this.searchHeading = page.getByRole('heading', { name: 'Searched Products' });
-        this.viewProductLinks = page.getByRole('link', { name: 'View Product' });
-        this.productCards = page.locator('.features_items .product-image-wrapper');
+        this.searchHeading = page.getByRole('heading', {
+            name: 'Searched Products',
+        });
+        this.viewProductLinks = page.getByRole('link', {
+            name: 'View Product',
+        });
+        this.productCards = page.locator(
+            '.features_items .product-image-wrapper',
+        );
     }
 
     async expectAllProductsVisible(): Promise<void> {
@@ -45,7 +51,9 @@ export class ProductsPage {
 
     async getVisibleProductNames(): Promise<string[]> {
         await expect(this.productCards.first()).toBeVisible();
-        const rawNames = await this.productCards.locator('.productinfo p').allTextContents();
+        const rawNames = await this.productCards
+            .locator('.productinfo p')
+            .allTextContents();
         return rawNames.map((name) => name.trim()).filter(Boolean);
     }
 

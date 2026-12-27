@@ -38,7 +38,7 @@ test('Test Case 4: Logout User', async ({
             await header.logout();
         });
 
-        await test.step("Verify that user is navigated to login page", async () => {
+        await test.step('Verify that user is navigated to login page', async () => {
             await expect(page).toHaveURL(/\/login\/?$/);
             await loginSignupPage.expectLoginFormVisible();
         });

@@ -1,6 +1,11 @@
 import { expect, type APIRequestContext } from '@playwright/test';
 import { type SignupPayload } from '../data/types';
 
+type ApiResponseBody = {
+    responseCode?: number;
+    message?: string;
+};
+
 function toForm(user: SignupPayload): Record<string, string> {
     return {
         name: user.name,
@@ -23,13 +28,21 @@ function toForm(user: SignupPayload): Record<string, string> {
     };
 }
 
+async function parseBody(responseText: string): Promise<ApiResponseBody> {
+    return JSON.parse(responseText) as ApiResponseBody;
+}
+
 export async function createAccount(
     request: APIRequestContext,
     user: SignupPayload,
 ): Promise<void> {
-    const response = await request.post('/api/createAccount', { form: toForm(user) });
+    const response = await request.post('/api/createAccount', {
+        form: toForm(user),
+    });
     expect(response.ok()).toBeTruthy();
-    expect(await response.text()).toContain('User created!');
+    const body = await parseBody(await response.text());
+    expect(body.responseCode).toBe(201);
+    expect(body.message).toContain('User created!');
 }
 
 export async function deleteAccount(
@@ -41,4 +54,18 @@ export async function deleteAccount(
         form: { email, password },
     });
     expect(response.ok()).toBeTruthy();
+    const body = await parseBody(await response.text());
+    expect(body.responseCode).toBe(200);
+    expect(body.message).toContain('Account deleted!');
+}
+
+export async function deleteAccountIfNeeded(
+    request: APIRequestContext,
+    user: SignupPayload,
+    shouldDelete: boolean,
+): Promise<void> {
+    if (!shouldDelete) {
+        return;
+    }
+    await deleteAccount(request, user.email, user.password);
 }

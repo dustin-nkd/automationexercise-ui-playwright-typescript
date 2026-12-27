@@ -1,6 +1,9 @@
 import { test } from '../../src/fixtures/test';
-import { buildPaymentDetails, buildSignupPayload } from '../../src/data/user-factory';
-import { deleteAccount } from '../../src/utils/account-api';
+import {
+    buildPaymentDetails,
+    buildSignupPayload,
+} from '../../src/data/user-factory';
+import { deleteAccountIfNeeded } from '../../src/utils/account-api';
 
 test('Test Case 14: Place Order: Register while Checkout', async ({
     request,
@@ -74,7 +77,9 @@ test('Test Case 14: Place Order: Register while Checkout', async ({
         });
 
         await test.step("Enter description in comment text area and click 'Place Order'", async () => {
-            await checkoutPage.placeOrder('Order placed while registering during checkout.');
+            await checkoutPage.placeOrder(
+                'Order placed while registering during checkout.',
+            );
         });
 
         await test.step('Enter payment details and click Pay and Confirm Order', async () => {
@@ -94,8 +99,10 @@ test('Test Case 14: Place Order: Register while Checkout', async ({
             accountDeleted = true;
         });
     } finally {
-        if (accountCreated && !accountDeleted) {
-            await deleteAccount(request, user.email, user.password);
-        }
+        await deleteAccountIfNeeded(
+            request,
+            user,
+            accountCreated && !accountDeleted,
+        );
     }
 });

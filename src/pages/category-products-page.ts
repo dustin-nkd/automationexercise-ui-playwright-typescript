@@ -10,7 +10,9 @@ export class CategoryProductsPage {
 
     constructor(private readonly page: Page) {
         this.heading = page.locator('h2.title.text-center');
-        this.productCards = page.locator('.features_items .product-image-wrapper');
+        this.productCards = page.locator(
+            '.features_items .product-image-wrapper',
+        );
     }
 
     async expectLoaded(expectedHeading: string): Promise<void> {

@@ -7,7 +7,9 @@ export class Footer {
     readonly successMessage: Locator;
 
     constructor(private readonly page: Page) {
-        this.subscriptionHeading = page.getByText('Subscription', { exact: true });
+        this.subscriptionHeading = page.getByText('Subscription', {
+            exact: true,
+        });
         this.subscriptionEmail = page.getByPlaceholder('Your email address');
         this.subscriptionButton = page.locator('#subscribe');
         this.successMessage = page.locator('#success-subscribe');
@@ -28,6 +30,8 @@ export class Footer {
 
     async expectSubscribed(): Promise<void> {
         await expect(this.successMessage).toBeVisible();
-        await expect(this.successMessage).toContainText('You have been successfully subscribed!');
+        await expect(this.successMessage).toContainText(
+            'You have been successfully subscribed!',
+        );
     }
 }

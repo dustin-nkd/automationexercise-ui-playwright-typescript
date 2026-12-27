@@ -4,7 +4,10 @@ export class TestCasesPage {
     readonly heading: Locator;
 
     constructor(private readonly page: Page) {
-        this.heading = page.getByRole('heading', { name: 'Test Cases', exact: true });
+        this.heading = page.getByRole('heading', {
+            name: 'Test Cases',
+            exact: true,
+        });
     }
 
     async expectLoaded(): Promise<void> {

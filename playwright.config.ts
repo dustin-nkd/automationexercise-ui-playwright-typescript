@@ -1,4 +1,12 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+if (existsSync('.env')) {
+    process.loadEnvFile('.env');
+}
+
+const baseURL = process.env.BASE_URL ?? 'https://www.automationexercise.com';
+const headless = process.env.CI ? true : process.env.HEADLESS !== 'false';
 
 export default defineConfig({
     testDir: './tests',
@@ -15,14 +23,14 @@ export default defineConfig({
         ['allure-playwright', { resultsDir: './allure-results' }],
     ],
     use: {
-        baseURL: 'https://www.automationexercise.com',
+        baseURL,
         viewport: { width: 1366, height: 768 },
         actionTimeout: 15_000,
         navigationTimeout: 30_000,
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
         trace: 'on-first-retry',
-        headless: false,
+        headless,
     },
     projects: [
         {

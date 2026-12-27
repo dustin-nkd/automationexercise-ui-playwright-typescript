@@ -21,7 +21,7 @@ test("Test Case 26: Verify Scroll Up without 'Arrow' button and Scroll Down func
         await homePage.scrollToTop();
     });
 
-    await test.step("Verify page is scrolled up and hero heading is visible on screen", async () => {
+    await test.step('Verify page is scrolled up and hero heading is visible on screen', async () => {
         await homePage.expectHeroTextVisible();
     });
 });
