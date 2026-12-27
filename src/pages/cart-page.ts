@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { waitForJQueryEvent } from '../utils/jquery-wait';
 
 export class CartPage {
     readonly rows: Locator;
@@ -50,6 +51,7 @@ export class CartPage {
     }
 
     async proceedToCheckout(): Promise<void> {
+        await waitForJQueryEvent(this.page, '.check_out', 'click');
         await this.proceedToCheckoutButton.click();
     }
 
