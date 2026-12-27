@@ -1,11 +1,9 @@
 # Automation Exercise — Playwright + TypeScript E2E Suite
 
-[![Playwright E2E CI](https://github.com/dustin-nkd/automationexercise-ui-playwright-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/dustin-nkd/automationexercise-ui-playwright-typescript/actions/workflows/ci.yml)
-[![Allure Report](https://img.shields.io/badge/Allure-Live%20Report-orange?logo=qameta)](https://dustin-nkd.github.io/automationexercise-ui-playwright-typescript/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-Chromium-2EAD33?logo=playwright)](https://playwright.dev/)
 
-End-to-end UI automation suite for [automationexercise.com](https://www.automationexercise.com) built with **Playwright**, **TypeScript**, and **Allure Report**. Covers all **26 official test cases** plus a home page smoke test (**27 specs total**), structured with the **Page Object Model (POM)**, reusable UI components, custom fixtures, API-backed test data isolation, ESLint, Prettier, and automated GitHub Actions CI.
+End-to-end UI automation suite for [automationexercise.com](https://www.automationexercise.com) built with **Playwright**, **TypeScript**, and **Allure Report**. Covers all **26 official test cases** plus a home page smoke test (**27 specs total**), structured with the **Page Object Model (POM)**, reusable UI components, custom fixtures, API-backed test data isolation, ESLint, and Prettier.
 
 ## Highlights
 
@@ -17,8 +15,8 @@ End-to-end UI automation suite for [automationexercise.com](https://www.automati
     - `Sidebar.selectCategory()` checks Bootstrap's `.in` class with retry instead of `isVisible()` to avoid FOUC races before `bootstrap.min.css` loads.
     - `PaymentPage.expectOrderPlaced()` verifies `/payment_done/<amount>` and `Order Placed!` instead of racing the brief client-side alert during form POST.
 - **Isolated test accounts**: Tests create unique users via the site's API (`POST /api/createAccount`), verify JSON `responseCode`/`message`, and clean up via `DELETE /api/deleteAccount` in `finally` blocks (`deleteAccountIfNeeded()`).
-- **Quality gates**: Strict TypeScript (`strict`, `noUncheckedIndexedAccess`), ESLint (`eslint-plugin-playwright`, no `any`), and Prettier enforced locally and in CI.
-- **CI & Allure history**: GitHub Actions runs checks + E2E tests, uploads artifacts, and publishes Allure Reports with 20-run history to GitHub Pages.
+- **Quality gates**: Strict TypeScript (`strict`, `noUncheckedIndexedAccess`), ESLint (`eslint-plugin-playwright`, no `any`), and Prettier.
+- **Allure reporting**: Built-in `allure-playwright` reporter with scripts to generate and inspect HTML reports locally.
 
 ## Architecture
 
@@ -37,7 +35,6 @@ flowchart LR
 
 ```text
 .
-├── .github/workflows/ci.yml   # GitHub Actions CI + Allure Pages deploy
 ├── src/
 │   ├── components/            # Shared UI widgets (header, footer, sidebar, cart-modal)
 │   ├── data/                  # Type definitions & randomized payload factories
@@ -143,15 +140,3 @@ To target a single spec or folder:
 npx playwright test tests/checkout
 npx playwright test tests/products/category.spec.ts --headed
 ```
-
-## CI/CD & Reporting
-
-The workflow in `.github/workflows/ci.yml` runs on every `push` / `pull_request` targeting `main` and via manual `workflow_dispatch`:
-
-1. Runs `typecheck`, `lint`, and `format:check`.
-2. Installs Chromium and runs the full suite (`CI=true`, 1 worker, 2 retries).
-3. Generates an **Allure Report** retaining the previous 20 runs of history from `gh-pages`.
-4. Uploads `allure-report` (14-day retention) and `test-results` on failure (7-day retention).
-5. Publishes the updated Allure Report to GitHub Pages (`gh-pages` branch) on `main`.
-
-> **First-time setup:** In GitHub → **Settings → Pages**, set the source branch to `gh-pages` so the live Allure badge URL serves the latest report.
