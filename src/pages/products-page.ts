@@ -38,6 +38,17 @@ export class ProductsPage {
         await expect(this.page.getByText(productName).first()).toBeVisible();
     }
 
+    async expectSearchResultsVisible(): Promise<void> {
+        await expect(this.searchHeading).toBeVisible();
+        await expect(this.productCards.first()).toBeVisible();
+    }
+
+    async getVisibleProductNames(): Promise<string[]> {
+        await expect(this.productCards.first()).toBeVisible();
+        const rawNames = await this.productCards.locator('.productinfo p').allTextContents();
+        return rawNames.map((name) => name.trim()).filter(Boolean);
+    }
+
     async addProductByIndex(index: number): Promise<void> {
         const card = this.productCards.nth(index);
         await card.hover();
