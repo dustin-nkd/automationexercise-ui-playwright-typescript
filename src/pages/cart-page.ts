@@ -36,4 +36,10 @@ export class CartPage {
     async expectRowCount(count: number): Promise<void> {
         await expect(this.rows).toHaveCount(count);
     }
+
+    async expectProducts(names: string[]): Promise<void> {
+        for (const name of names) {
+            await this.expectProduct(name);
+        }
+    }
 }
