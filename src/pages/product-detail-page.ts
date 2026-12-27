@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { waitForJQueryEvent } from '../utils/jquery-wait';
 
 export class ProductDetailPage {
     readonly name: Locator;
@@ -23,7 +24,9 @@ export class ProductDetailPage {
         this.brand = page.getByText(/Brand:/);
         this.reviewHeading = page.getByText('Write Your Review');
         this.reviewName = page.getByPlaceholder('Your Name');
-        this.reviewEmail = page.getByPlaceholder('Email Address', { exact: true });
+        this.reviewEmail = page.getByPlaceholder('Email Address', {
+            exact: true,
+        });
         this.reviewText = page.getByPlaceholder('Add Review Here!');
         this.reviewSubmit = page.getByRole('button', { name: 'Submit' });
         this.reviewSuccess = page.getByText('Thank you for your review.');
@@ -43,7 +46,11 @@ export class ProductDetailPage {
         await expect(this.reviewHeading).toBeVisible();
     }
 
-    async submitReview(name: string, email: string, review: string): Promise<void> {
+    async submitReview(
+        name: string,
+        email: string,
+        review: string,
+    ): Promise<void> {
         await this.reviewName.fill(name);
         await this.reviewEmail.fill(email);
         await this.reviewText.fill(review);
@@ -59,16 +66,10 @@ export class ProductDetailPage {
     }
 
     async addToCart(): Promise<void> {
-        await this.page.waitForFunction(() => {
-            const jQ = (window as any).$;
-            if (!jQ || !jQ._data) return false;
-            const el = jQ('.cart')[0];
-            if (!el) return false;
-            const events = jQ._data(el, 'events');
-            return Boolean(events && events.click && events.click.length > 0);
-        });
+        await waitForJQueryEvent(this.page, '.cart', 'click');
         const responsePromise = this.page.waitForResponse(
-            (res) => res.url().includes('/add_to_cart/') && res.status() === 200
+            (res) =>
+                res.url().includes('/add_to_cart/') && res.status() === 200,
         );
         await this.page.getByRole('button', { name: 'Add to cart' }).click();
         await responsePromise;

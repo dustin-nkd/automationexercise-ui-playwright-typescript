@@ -1,6 +1,6 @@
 import { test } from '../../src/fixtures/test';
 import { buildSignupPayload } from '../../src/data/user-factory';
-import { deleteAccount } from '../../src/utils/account-api';
+import { deleteAccountIfNeeded } from '../../src/utils/account-api';
 
 test('Test Case 23: Verify address details in checkout page', async ({
     request,
@@ -79,8 +79,10 @@ test('Test Case 23: Verify address details in checkout page', async ({
             accountDeleted = true;
         });
     } finally {
-        if (accountCreated && !accountDeleted) {
-            await deleteAccount(request, user.email, user.password);
-        }
+        await deleteAccountIfNeeded(
+            request,
+            user,
+            accountCreated && !accountDeleted,
+        );
     }
 });

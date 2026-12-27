@@ -21,7 +21,7 @@ test("Test Case 25: Verify Scroll Up using 'Arrow' button and Scroll Down functi
         await homePage.scrollUpWithArrow();
     });
 
-    await test.step("Verify page is scrolled up and hero heading is visible on screen", async () => {
+    await test.step('Verify page is scrolled up and hero heading is visible on screen', async () => {
         await homePage.expectHeroTextVisible();
     });
 });

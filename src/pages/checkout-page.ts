@@ -10,8 +10,12 @@ export class CheckoutPage {
     readonly placeOrderLink: Locator;
 
     constructor(private readonly page: Page) {
-        this.addressDetailsHeading = page.getByRole('heading', { name: 'Address Details' });
-        this.reviewOrderHeading = page.getByRole('heading', { name: 'Review Your Order' });
+        this.addressDetailsHeading = page.getByRole('heading', {
+            name: 'Address Details',
+        });
+        this.reviewOrderHeading = page.getByRole('heading', {
+            name: 'Review Your Order',
+        });
         this.deliveryAddress = page.locator('#address_delivery');
         this.billingAddress = page.locator('#address_invoice');
         this.commentInput = page.locator('textarea[name="message"]');
@@ -24,7 +28,10 @@ export class CheckoutPage {
         await expect(this.reviewOrderHeading).toBeVisible();
     }
 
-    private async expectAddressBlock(block: Locator, user: SignupPayload): Promise<void> {
+    private async expectAddressBlock(
+        block: Locator,
+        user: SignupPayload,
+    ): Promise<void> {
         const { address } = user;
         const fullName = `${user.title}. ${address.firstName} ${address.lastName}`;
         const cityStateZip = `${address.city} ${address.state} ${address.zipcode}`;

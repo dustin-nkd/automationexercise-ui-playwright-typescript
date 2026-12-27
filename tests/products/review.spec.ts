@@ -31,7 +31,7 @@ test('Test Case 21: Add review on product', async ({
         await productDetailPage.submitReview(
             'John Doe',
             'john.doe@example.com',
-            'Good product for practice automation.'
+            'Good product for practice automation.',
         );
     });
 

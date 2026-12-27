@@ -16,11 +16,15 @@ export class Header {
         this.homeLink = header.getByRole('link', { name: 'Home' });
         this.productsLink = header.getByRole('link', { name: 'Products' });
         this.cartLink = header.getByRole('link', { name: 'Cart' });
-        this.signupLoginLink = header.getByRole('link', { name: 'Signup / Login' });
+        this.signupLoginLink = header.getByRole('link', {
+            name: 'Signup / Login',
+        });
         this.testCasesLink = header.getByRole('link', { name: 'Test Cases' });
         this.contactUsLink = header.getByRole('link', { name: 'Contact us' });
         this.logoutLink = header.getByRole('link', { name: 'Logout' });
-        this.deleteAccountLink = header.getByRole('link', { name: 'Delete Account' });
+        this.deleteAccountLink = header.getByRole('link', {
+            name: 'Delete Account',
+        });
         this.loggedInLabel = header.getByText(/Logged in as/);
     }
 
@@ -31,7 +35,7 @@ export class Header {
     async gotoSignupLogin(): Promise<void> {
         await this.signupLoginLink.click();
     }
-    
+
     async gotoProducts(): Promise<void> {
         await this.productsLink.click();
     }
@@ -43,7 +47,6 @@ export class Header {
     async gotoContactUs(): Promise<void> {
         await this.contactUsLink.click();
     }
-
 
     async gotoTestCases(): Promise<void> {
         await this.testCasesLink.click();
@@ -60,10 +63,5 @@ export class Header {
     async expectLoggedInAs(name: string): Promise<void> {
         await expect(this.loggedInLabel).toBeVisible();
         await expect(this.loggedInLabel).toContainText(name);
-    }
-
-    async expectLoggedOut(): Promise<void> {
-        await expect(this.signupLoginLink).toBeVisible();
-        await expect(this.logoutLink).toHaveCount(0);
     }
 }

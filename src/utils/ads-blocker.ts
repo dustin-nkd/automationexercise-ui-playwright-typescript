@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { type Page } from '@playwright/test';
 
 const AD_URL_FRAGMENTS = [
     'googlesyndication.com',

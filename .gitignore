@@ -9,7 +9,6 @@ blob-report/
 *.log
 .DS_Store
 
-# Editor & formatter configs
+# Editor configs
 .vscode/
-.prettierrc
-.editorconfig
+.kilo/

@@ -19,7 +19,10 @@ test('Test Case 3: Login User with incorrect email and password', async ({
     });
 
     await test.step('Enter incorrect email address and password and click login', async () => {
-        await loginSignupPage.login('wrong.ae.pw@example.com', 'WrongPassword!23');
+        await loginSignupPage.login(
+            'wrong.ae.pw@example.com',
+            'WrongPassword!23',
+        );
     });
 
     await test.step("Verify error 'Your email or password is incorrect!' is visible", async () => {

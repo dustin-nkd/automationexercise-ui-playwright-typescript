@@ -21,8 +21,12 @@ export class PaymentPage {
         this.expiryYearInput = page.locator('[data-qa="expiry-year"]');
         this.payButton = page.locator('[data-qa="pay-button"]');
         this.orderPlacedHeading = page.locator('[data-qa="order-placed"]');
-        this.orderConfirmedText = page.getByText('Congratulations! Your order has been confirmed!');
-        this.downloadInvoiceLink = page.getByRole('link', { name: 'Download Invoice' });
+        this.orderConfirmedText = page.getByText(
+            'Congratulations! Your order has been confirmed!',
+        );
+        this.downloadInvoiceLink = page.getByRole('link', {
+            name: 'Download Invoice',
+        });
         this.continueButton = page.locator('[data-qa="continue-button"]');
     }
 

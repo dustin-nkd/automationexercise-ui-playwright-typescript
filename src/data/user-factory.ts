@@ -61,16 +61,6 @@ export function buildSignupPayload(
     };
 }
 
-export function existingEmailCredentials(): UserCredentials {
-    // Shared mailbox for TC5 (register existing email) and later login tests.
-    // Real account provisioning is decided in the fixtures step.
-    return {
-        name: 'Existing User',
-        email: 'existing.ae.pw@example.com',
-        password: 'Playwright123',
-    };
-}
-
 export function buildPaymentDetails(
     overrides: Partial<PaymentDetails> = {},
 ): PaymentDetails {

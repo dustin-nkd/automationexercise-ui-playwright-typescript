@@ -33,11 +33,6 @@ export type SignupPayload = UserCredentials & {
     address: Address;
 };
 
-export type ProductRef = {
-    name: string;
-    quantity: number;
-};
-
 export type ContactMessage = {
     name: string;
     email: string;
