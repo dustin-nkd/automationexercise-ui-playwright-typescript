@@ -32,15 +32,25 @@ export class Sidebar {
         subCategory: string,
     ): Promise<void> {
         const group = this.page.locator(`#${parent}`);
+        const toggle = this.accordion.locator(`a[href="#${parent}"]`);
         const subLink = group.getByRole('link', {
             name: subCategory,
             exact: true,
         });
 
-        if (!(await subLink.isVisible())) {
-            await this.accordion.locator(`a[href="#${parent}"]`).click();
-        }
-        await expect(subLink).toBeVisible();
+        // Check Bootstrap's "in" class rather than isVisible() so we aren't fooled
+        // by unstyled content before bootstrap.min.css finishes loading.
+        await expect(async () => {
+            const isExpanded = await group.evaluate((el) =>
+                el.classList.contains('in'),
+            );
+            if (!isExpanded) {
+                await toggle.click();
+            }
+            await expect(group).toHaveClass(/\bin\b/, { timeout: 2000 });
+            await expect(subLink).toBeVisible({ timeout: 2000 });
+        }).toPass();
+
         await subLink.click();
     }
 
