@@ -5,11 +5,15 @@ import { Header } from '../components/header';
 export class HomePage {
     readonly header: Header;
     readonly footer: Footer;
+    readonly heroHeading;
+    readonly scrollUpButton;
     private readonly featuresItems;
 
     constructor(private readonly page: Page) {
         this.header = new Header(page);
         this.footer = new Footer(page);
+        this.heroHeading = page.locator('#slider-carousel .item.active h2');
+        this.scrollUpButton = page.locator('#scrollUp');
         this.featuresItems = page.getByText('Features Items');
     }
 
@@ -33,5 +37,29 @@ export class HomePage {
         const item = this.page.locator('#recommended-item-carousel .product-image-wrapper').first();
         await item.hover();
         await item.locator('.add-to-cart').click();
+    }
+
+    async scrollToBottom(): Promise<void> {
+        await this.page.evaluate(() => {
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+    }
+
+    async scrollUpWithArrow(): Promise<void> {
+        await expect(this.scrollUpButton).toBeVisible();
+        await this.scrollUpButton.click();
+    }
+
+    async scrollToTop(): Promise<void> {
+        await this.page.evaluate(() => {
+            window.scrollTo(0, 0);
+        });
+    }
+
+    async expectHeroTextVisible(): Promise<void> {
+        await expect(this.heroHeading).toContainText(
+            'Full-Fledged practice website for Automation Engineers',
+        );
+        await expect(this.heroHeading).toBeInViewport();
     }
 }
