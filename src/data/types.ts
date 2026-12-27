@@ -46,3 +46,11 @@ export type ContactMessage = {
     // Path relative to repo root; upload happens in the Contact Us step.
     attachmentPath: string;
 };
+
+export type PaymentDetails = {
+    nameOnCard: string;
+    cardNumber: string;
+    cvc: string;
+    expiryMonth: string;
+    expiryYear: string;
+};

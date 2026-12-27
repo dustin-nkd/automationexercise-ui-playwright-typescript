@@ -2,9 +2,15 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 export class CartPage {
     readonly rows: Locator;
+    readonly proceedToCheckoutButton: Locator;
+    readonly checkoutRegisterLoginLink: Locator;
 
     constructor(private readonly page: Page) {
         this.rows = page.locator('#cart_info tbody tr');
+        this.proceedToCheckoutButton = page.getByText('Proceed To Checkout');
+        this.checkoutRegisterLoginLink = page
+            .locator('#checkoutModal')
+            .getByRole('link', { name: 'Register / Login' });
     }
 
     async expectLoaded(): Promise<void> {
@@ -41,5 +47,14 @@ export class CartPage {
         for (const name of names) {
             await this.expectProduct(name);
         }
+    }
+
+    async proceedToCheckout(): Promise<void> {
+        await this.proceedToCheckoutButton.click();
+    }
+
+    async goToRegisterLoginFromCheckoutModal(): Promise<void> {
+        await expect(this.checkoutRegisterLoginLink).toBeVisible();
+        await this.checkoutRegisterLoginLink.click();
     }
 }

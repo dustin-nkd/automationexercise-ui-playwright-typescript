@@ -16,6 +16,8 @@ import { CategoryProductsPage } from '../pages/category-products-page';
 import { BrandProductsPage } from '../pages/brand-products-page';
 import { CartModal } from '../components/cart-modal';
 import { CartPage } from '../pages/cart-page';
+import { CheckoutPage } from '../pages/checkout-page';
+import { PaymentPage } from '../pages/payment-page';
 
 type AppFixtures = {
     header: Header;
@@ -34,6 +36,8 @@ type AppFixtures = {
     brandProductsPage: BrandProductsPage;
     cartModal: CartModal;
     cartPage: CartPage;
+    checkoutPage: CheckoutPage;
+    paymentPage: PaymentPage;
 };
 
 export const test = base.extend<AppFixtures>({
@@ -107,7 +111,15 @@ export const test = base.extend<AppFixtures>({
 
     cartPage: async ({ page }, use) => {
         await use(new CartPage(page));
-    }
+    },
+
+    checkoutPage: async ({ page }, use) => {
+        await use(new CheckoutPage(page));
+    },
+
+    paymentPage: async ({ page }, use) => {
+        await use(new PaymentPage(page));
+    },
 });
 
 export { expect };
