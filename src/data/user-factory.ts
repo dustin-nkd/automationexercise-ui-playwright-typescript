@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import {
     type Address,
+    type PaymentDetails,
     type SignupPayload,
     type UserCredentials,
 } from './types';
@@ -14,7 +15,7 @@ const DEFAULT_ADDRESS: Address = {
     country: 'Canada',
     state: 'Ontario',
     city: 'Toronto',
-    zipcode: 'MSV3A8',
+    zipcode: 'M5V3A8',
     mobileNumber: '4165550100',
 };
 
@@ -67,5 +68,17 @@ export function existingEmailCredentials(): UserCredentials {
         name: 'Existing User',
         email: 'existing.ae.pw@example.com',
         password: 'Playwright123',
+    };
+}
+
+export function buildPaymentDetails(
+    overrides: Partial<PaymentDetails> = {},
+): PaymentDetails {
+    return {
+        nameOnCard: overrides.nameOnCard ?? 'John Doe',
+        cardNumber: overrides.cardNumber ?? '4242424242424242',
+        cvc: overrides.cvc ?? '311',
+        expiryMonth: overrides.expiryMonth ?? '12',
+        expiryYear: overrides.expiryYear ?? '2030',
     };
 }
